@@ -1,0 +1,866 @@
+{
+  "version": 2,
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "levels": [
+    {
+      "id": "l1",
+      "index": 1,
+      "title": "单韵母",
+      "subtitle": "a  o  e  i  u  ü",
+      "symbol": "a",
+      "palette": "sunrise",
+      "tip": "单韵母一共六个，发音时嘴巴的形状从头到尾都不变。",
+      "introSay": "跟读单韵母：啊、喔、鹅、衣、乌、鱼。",
+      "items": [
+        { "text": "a", "word": "妈", "say": "啊，张大嘴巴，啊啊啊。" },
+        { "text": "o", "word": "我", "say": "喔，圆圆嘴巴，喔喔喔。" },
+        { "text": "e", "word": "鹅", "say": "鹅，扁扁嘴巴，鹅鹅鹅。" },
+        { "text": "i", "word": "衣", "say": "衣，牙齿对齐，衣衣衣。" },
+        { "text": "u", "word": "乌", "say": "乌，嘴巴突出，乌乌乌。" },
+        { "text": "ü", "word": "鱼", "say": "鱼，嘴巴吹口哨，鱼鱼鱼。" }
+      ],
+      "questions": [
+        {
+          "id": "l1_1",
+          "prompt": "“妈”的韵母是哪一个？",
+          "display": "妈",
+          "displayMode": "char",
+          "say": "“妈”的韵母是哪一个？",
+          "options": ["a", "o", "e", "u"],
+          "correct": "a",
+          "explanation": "mā，韵母是 a，嘴巴张得最大。",
+          "whySay": "妈，韵母是“啊”，嘴巴张得最大。"
+        },
+        {
+          "id": "l1_2",
+          "prompt": "“鹅”的韵母是哪一个？",
+          "display": "鹅",
+          "displayMode": "char",
+          "say": "“鹅”的韵母是哪一个？",
+          "options": ["o", "e", "i", "ü"],
+          "correct": "e",
+          "explanation": "é，韵母是 e，嘴巴扁扁的。",
+          "whySay": "鹅，韵母是“鹅”，嘴巴扁扁的。"
+        },
+        {
+          "id": "l1_3",
+          "prompt": "“鱼”的韵母是哪一个？",
+          "display": "鱼",
+          "displayMode": "char",
+          "say": "“鱼”的韵母是哪一个？",
+          "options": ["i", "u", "ü", "a"],
+          "correct": "ü",
+          "explanation": "yú，写成 yu，其实读 ü，两点藏起来了。",
+          "whySay": "鱼，虽然写的时候没有两点，其实读“鱼”的音，两点藏起来了。"
+        },
+        {
+          "id": "l1_4",
+          "prompt": "“五”是第几声？",
+          "display": "五",
+          "displayMode": "char",
+          "say": "“五”是第几声？",
+          "options": ["第一声", "第二声", "第三声", "第四声"],
+          "correct": "第三声",
+          "explanation": "wǔ 的调号是 ˇ，先降再升，是第三声。",
+          "whySay": "五，声调先降再升，是第三声。"
+        },
+        {
+          "id": "l1_5",
+          "prompt": "“衣”的韵母是哪一个？",
+          "display": "衣",
+          "displayMode": "char",
+          "say": "“衣”的韵母是哪一个？",
+          "options": ["i", "u", "ü", "e"],
+          "correct": "i",
+          "explanation": "yī，写成 yi，读音还是 i。",
+          "whySay": "衣，读音是“衣”，韵母就是单韵母“衣”。"
+        },
+        {
+          "id": "l1_6",
+          "prompt": "“我”的韵母是哪一个？",
+          "display": "我",
+          "displayMode": "char",
+          "say": "“我”的韵母是哪一个？",
+          "options": ["o", "e", "u", "a"],
+          "correct": "o",
+          "explanation": "wǒ，嘴巴圆圆的，韵母是 o。",
+          "whySay": "我，嘴巴圆圆的，韵母是“喔”。"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "index": 2,
+      "title": "声母 b p m f",
+      "subtitle": "b  p  m  f",
+      "symbol": "b",
+      "palette": "amber",
+      "tip": "声母发音要又轻又短，读的时候不要拖长音。",
+      "introSay": "跟读声母：波、坡、摸、佛。",
+      "items": [
+        { "text": "b", "word": "爸", "say": "波，波浪的波。" },
+        { "text": "p", "word": "坡", "say": "坡，山坡的坡。" },
+        { "text": "m", "word": "妈", "say": "摸，摸一摸的摸。" },
+        { "text": "f", "word": "飞", "say": "佛，大佛的佛。" }
+      ],
+      "questions": [
+        {
+          "id": "l2_1",
+          "prompt": "“爸”的声母是哪一个？",
+          "display": "爸",
+          "displayMode": "char",
+          "say": "“爸”的声母是哪一个？",
+          "options": ["b", "p", "d", "m"],
+          "correct": "b",
+          "explanation": "bà，b 像数字 6，右下半圆。",
+          "whySay": "爸，声母是“波”，像数字六，右下半圆。"
+        },
+        {
+          "id": "l2_2",
+          "prompt": "“坡”的声母是哪一个？",
+          "display": "坡",
+          "displayMode": "char",
+          "say": "“坡”的声母是哪一个？",
+          "options": ["p", "b", "q", "f"],
+          "correct": "p",
+          "explanation": "pō，p 像一面小旗。",
+          "whySay": "坡，声母是“坡”，像一面小旗。"
+        },
+        {
+          "id": "l2_3",
+          "prompt": "“飞”的声母是哪一个？",
+          "display": "飞",
+          "displayMode": "char",
+          "say": "“飞”的声母是哪一个？",
+          "options": ["f", "t", "h", "p"],
+          "correct": "f",
+          "explanation": "fēi，f 像一根拐棍。",
+          "whySay": "飞，声母是“佛”，像一根拐棍。"
+        },
+        {
+          "id": "l2_4",
+          "prompt": "“妈”的声母是哪一个？",
+          "display": "妈",
+          "displayMode": "char",
+          "say": "“妈”的声母是哪一个？",
+          "options": ["m", "n", "b", "w"],
+          "correct": "m",
+          "explanation": "mā，m 像两个门洞。",
+          "whySay": "妈，声母是“摸”，像两个门洞。"
+        },
+        {
+          "id": "l2_5",
+          "prompt": "下面哪个是 b？",
+          "display": "",
+          "displayMode": "none",
+          "say": "看清楚了，右下半圆的是哪一个？",
+          "options": ["b", "d", "p", "q"],
+          "correct": "b",
+          "explanation": "右下半圆 b b b，b 的肚子在右边。",
+          "whySay": "右下半圆的是“波”，它的肚子在右边。"
+        },
+        {
+          "id": "l2_6",
+          "prompt": "“笔”的声母是哪一个？",
+          "display": "笔",
+          "displayMode": "char",
+          "say": "“笔”的声母是哪一个？",
+          "options": ["b", "d", "p", "m"],
+          "correct": "b",
+          "explanation": "bǐ，b 的肚子在右边，右下半圆。",
+          "whySay": "笔，声母是“波”，右下半圆，肚子在右边。"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "index": 3,
+      "title": "声母 d t n l",
+      "subtitle": "d  t  n  l",
+      "symbol": "d",
+      "palette": "coral",
+      "tip": "b、d、p、q 长得像，记住肚子朝哪边，就不会认错。",
+      "introSay": "跟读声母：得、特、讷、勒。",
+      "items": [
+        { "text": "d", "word": "大", "say": "得，得到的得。" },
+        { "text": "t", "word": "兔", "say": "特，特别的特。" },
+        { "text": "n", "word": "牛", "say": "讷，木讷的讷。" },
+        { "text": "l", "word": "梨", "say": "勒，勒紧的勒。" }
+      ],
+      "questions": [
+        {
+          "id": "l3_1",
+          "prompt": "“大”的声母是哪一个？",
+          "display": "大",
+          "displayMode": "char",
+          "say": "“大”的声母是哪一个？",
+          "options": ["d", "t", "b", "g"],
+          "correct": "d",
+          "explanation": "dà，左下半圆 d d d。",
+          "whySay": "大，声母是“得”，左下半圆，肚子在左边。"
+        },
+        {
+          "id": "l3_2",
+          "prompt": "“兔”的声母是哪一个？",
+          "display": "兔",
+          "displayMode": "char",
+          "say": "“兔”的声母是哪一个？",
+          "options": ["t", "f", "d", "n"],
+          "correct": "t",
+          "explanation": "tù，t 像一把小雨伞。",
+          "whySay": "兔，声母是“特”，像一把小雨伞。"
+        },
+        {
+          "id": "l3_3",
+          "prompt": "“牛”的声母是哪一个？",
+          "display": "牛",
+          "displayMode": "char",
+          "say": "“牛”的声母是哪一个？",
+          "options": ["n", "l", "m", "r"],
+          "correct": "n",
+          "explanation": "niú，n 像一个门洞。",
+          "whySay": "牛，声母是“讷”，像一个门洞。"
+        },
+        {
+          "id": "l3_4",
+          "prompt": "“梨”的声母是哪一个？",
+          "display": "梨",
+          "displayMode": "char",
+          "say": "“梨”的声母是哪一个？",
+          "options": ["l", "n", "r", "d"],
+          "correct": "l",
+          "explanation": "lí，l 像一根小筷子。",
+          "whySay": "梨，声母是“勒”，像一根小筷子。"
+        },
+        {
+          "id": "l3_5",
+          "prompt": "下面哪个是 d？",
+          "display": "",
+          "displayMode": "none",
+          "say": "看清楚了，左下半圆的是哪一个？",
+          "options": ["d", "b", "p", "q"],
+          "correct": "d",
+          "explanation": "左下半圆 d d d，d 的肚子在左边。",
+          "whySay": "左下半圆的是“得”，它的肚子在左边。"
+        },
+        {
+          "id": "l3_6",
+          "prompt": "“踢”的声母是哪一个？",
+          "display": "踢",
+          "displayMode": "char",
+          "say": "“踢”的声母是哪一个？",
+          "options": ["t", "d", "f", "l"],
+          "correct": "t",
+          "explanation": "tī，t 像一把小雨伞。",
+          "whySay": "踢，声母是“特”，像一把小雨伞。"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "index": 4,
+      "title": "声母 g k h j q x",
+      "subtitle": "g  k  h  j  q  x",
+      "symbol": "g",
+      "palette": "mint",
+      "tip": "j、q、x 和 ü 相拼时，ü 的两点要去掉。",
+      "introSay": "跟读声母：哥、科、喝、基、七、西。",
+      "items": [
+        { "text": "g", "word": "哥", "say": "哥，哥哥的哥。" },
+        { "text": "k", "word": "课", "say": "科，科学的科。" },
+        { "text": "h", "word": "花", "say": "喝，喝水的喝。" },
+        { "text": "j", "word": "鸡", "say": "基，基础的基。" },
+        { "text": "q", "word": "气球", "say": "七，七个的七。" },
+        { "text": "x", "word": "西瓜", "say": "西，西瓜的西。" }
+      ],
+      "questions": [
+        {
+          "id": "l4_1",
+          "prompt": "“哥”的声母是哪一个？",
+          "display": "哥",
+          "displayMode": "char",
+          "say": "“哥”的声母是哪一个？",
+          "options": ["g", "k", "h", "j"],
+          "correct": "g",
+          "explanation": "gē，g 像数字 9 少一竖。",
+          "whySay": "哥，声母是哥哥的“哥”，像数字九少一竖。"
+        },
+        {
+          "id": "l4_2",
+          "prompt": "“课”的声母是哪一个？",
+          "display": "课",
+          "displayMode": "char",
+          "say": "“课”的声母是哪一个？",
+          "options": ["k", "g", "h", "q"],
+          "correct": "k",
+          "explanation": "kè，k 的嘴巴朝右张开。",
+          "whySay": "课，声母是“科”，嘴巴朝右张开。"
+        },
+        {
+          "id": "l4_3",
+          "prompt": "“花”的声母是哪一个？",
+          "display": "花",
+          "displayMode": "char",
+          "say": "“花”的声母是哪一个？",
+          "options": ["h", "f", "k", "n"],
+          "correct": "h",
+          "explanation": "huā，h 像一把小椅子。",
+          "whySay": "花，声母是“喝”，像一把小椅子。"
+        },
+        {
+          "id": "l4_4",
+          "prompt": "“鸡”的声母是哪一个？",
+          "display": "鸡",
+          "displayMode": "char",
+          "say": "“鸡”的声母是哪一个？",
+          "options": ["j", "q", "x", "g"],
+          "correct": "j",
+          "explanation": "jī，j 下面有个弯钩。",
+          "whySay": "鸡，声母是“基”，下面有个小弯钩。"
+        },
+        {
+          "id": "l4_5",
+          "prompt": "“气”的声母是哪一个？",
+          "display": "气",
+          "displayMode": "char",
+          "say": "“气”的声母是哪一个？",
+          "options": ["q", "j", "x", "p"],
+          "correct": "q",
+          "explanation": "qì，q 像数字 9，肚子在左边。",
+          "whySay": "气，声母是“七”，像数字九，肚子在左边。"
+        },
+        {
+          "id": "l4_6",
+          "prompt": "“西”的声母是哪一个？",
+          "display": "西",
+          "displayMode": "char",
+          "say": "“西”的声母是哪一个？",
+          "options": ["x", "s", "q", "j"],
+          "correct": "x",
+          "explanation": "xī，x 像一个叉叉。",
+          "whySay": "西，声母是“西”，像一个大叉叉。"
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "index": 5,
+      "title": "平舌和翘舌",
+      "subtitle": "z  c  s   zh  ch  sh  r",
+      "symbol": "zh",
+      "palette": "ocean",
+      "tip": "平舌音舌尖放平，翘舌音舌尖翘起来；读的时候可以摸摸下巴感受一下。",
+      "introSay": "跟读声母：资、雌、思、知、吃、诗、日。",
+      "items": [
+        { "text": "z", "word": "字", "say": "资，资源的资。" },
+        { "text": "c", "word": "草", "say": "雌，雌鸟的雌。" },
+        { "text": "s", "word": "丝", "say": "思，思考的思。" },
+        { "text": "zh", "word": "蜘蛛", "say": "知，知道的知。" },
+        { "text": "ch", "word": "吃", "say": "吃，吃饭的吃。" },
+        { "text": "sh", "word": "十", "say": "诗，古诗的诗。" },
+        { "text": "r", "word": "日", "say": "日，日出的日。" }
+      ],
+      "questions": [
+        {
+          "id": "l5_1",
+          "prompt": "“字”的声母是哪一个？",
+          "display": "字",
+          "displayMode": "char",
+          "say": "“字”的声母是哪一个？",
+          "options": ["z", "zh", "c", "s"],
+          "correct": "z",
+          "explanation": "zì，z 是平舌音，舌头放平。",
+          "whySay": "字，声母是“资”，平舌音，舌头要放平。"
+        },
+        {
+          "id": "l5_2",
+          "prompt": "“吃”的声母是哪一个？",
+          "display": "吃",
+          "displayMode": "char",
+          "say": "“吃”的声母是哪一个？",
+          "options": ["ch", "c", "sh", "zh"],
+          "correct": "ch",
+          "explanation": "chī，ch 是翘舌音，舌尖翘起来。",
+          "whySay": "吃，声母是“吃”，翘舌音，舌尖要翘起来。"
+        },
+        {
+          "id": "l5_3",
+          "prompt": "“十”的声母是哪一个？",
+          "display": "十",
+          "displayMode": "char",
+          "say": "“十”的声母是哪一个？",
+          "options": ["sh", "s", "zh", "ch"],
+          "correct": "sh",
+          "explanation": "shí，sh 是翘舌音，舌尖翘起来。",
+          "whySay": "十，声母是“诗”，翘舌音，舌尖要翘起来。"
+        },
+        {
+          "id": "l5_4",
+          "prompt": "“草”的声母是哪一个？",
+          "display": "草",
+          "displayMode": "char",
+          "say": "“草”的声母是哪一个？",
+          "options": ["c", "ch", "z", "s"],
+          "correct": "c",
+          "explanation": "cǎo，c 是平舌音，舌头放平。",
+          "whySay": "草，声母是“雌”，平舌音，舌头要放平。"
+        },
+        {
+          "id": "l5_5",
+          "prompt": "“丝”的声母是哪一个？",
+          "display": "丝",
+          "displayMode": "char",
+          "say": "“丝”的声母是哪一个？",
+          "options": ["s", "sh", "c", "z"],
+          "correct": "s",
+          "explanation": "sī，s 是平舌音，像春蚕吐丝。",
+          "whySay": "丝，声母是“思”，平舌音，像春蚕吐丝。"
+        },
+        {
+          "id": "l5_6",
+          "prompt": "下面哪个是翘舌音？",
+          "display": "",
+          "displayMode": "none",
+          "say": "哪个是翘舌音？读的时候舌尖要翘起来。",
+          "options": ["z", "c", "s", "zh"],
+          "correct": "zh",
+          "explanation": "zh、ch、sh 后面都带 h，r 也是翘舌音；读的时候舌尖翘起来。",
+          "whySay": "知、吃、诗、日，都是翘舌音，读的时候舌尖要翘起来。"
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "index": 6,
+      "title": "复韵母（一）",
+      "subtitle": "ai  ei  ui  ao  ou  iu",
+      "symbol": "ai",
+      "palette": "berry",
+      "tip": "复韵母是一个整体，读的时候从前面的音一口气滑到后面的音，中间不要断开。",
+      "introSay": "跟读复韵母：白、北、水、好、手、牛。",
+      "items": [
+        { "text": "ai", "word": "白", "say": "白，白云的白。" },
+        { "text": "ei", "word": "北", "say": "北，北方的北。" },
+        { "text": "ui", "word": "水", "say": "水，喝水的水。" },
+        { "text": "ao", "word": "好", "say": "好，好孩子的好。" },
+        { "text": "ou", "word": "手", "say": "手，小手的手。" },
+        { "text": "iu", "word": "牛", "say": "牛，小牛的牛。" }
+      ],
+      "questions": [
+        {
+          "id": "l6_1",
+          "prompt": "“白”的韵母是哪一个？",
+          "display": "白",
+          "displayMode": "char",
+          "say": "“白”的韵母是哪一个？",
+          "options": ["ai", "ei", "ui", "ao"],
+          "correct": "ai",
+          "explanation": "bái，从 a 滑到 i，一口气读成 ai。",
+          "whySay": "白，从“啊”滑到“衣”，一口气滑过去，就是它的韵母。"
+        },
+        {
+          "id": "l6_2",
+          "prompt": "“北”的韵母是哪一个？",
+          "display": "北",
+          "displayMode": "char",
+          "say": "“北”的韵母是哪一个？",
+          "options": ["ei", "ai", "ie", "ui"],
+          "correct": "ei",
+          "explanation": "běi，从 e 滑到 i，读成 ei。",
+          "whySay": "北，从“鹅”滑到“衣”，一口气滑过去，就是它的韵母。"
+        },
+        {
+          "id": "l6_3",
+          "prompt": "“水”的韵母是哪一个？",
+          "display": "水",
+          "displayMode": "char",
+          "say": "“水”的韵母是哪一个？",
+          "options": ["ui", "iu", "ei", "ie"],
+          "correct": "ui",
+          "explanation": "shuǐ，u 和 i 挨在一起，读成 ui。",
+          "whySay": "水，从“乌”滑到“衣”，一口气滑过去，就是它的韵母。"
+        },
+        {
+          "id": "l6_4",
+          "prompt": "“好”的韵母是哪一个？",
+          "display": "好",
+          "displayMode": "char",
+          "say": "“好”的韵母是哪一个？",
+          "options": ["ao", "ou", "ai", "iu"],
+          "correct": "ao",
+          "explanation": "hǎo，从 a 滑到 o，读成 ao。",
+          "whySay": "好，从“啊”滑到“喔”，一口气滑过去，就是它的韵母。"
+        },
+        {
+          "id": "l6_5",
+          "prompt": "“手”的韵母是哪一个？",
+          "display": "手",
+          "displayMode": "char",
+          "say": "“手”的韵母是哪一个？",
+          "options": ["ou", "ao", "iu", "ui"],
+          "correct": "ou",
+          "explanation": "shǒu，从 o 滑到 u，读成 ou。",
+          "whySay": "手，从“喔”滑到“乌”，一口气滑过去，就是它的韵母。"
+        },
+        {
+          "id": "l6_6",
+          "prompt": "“牛”的韵母是哪一个？",
+          "display": "牛",
+          "displayMode": "char",
+          "say": "“牛”的韵母是哪一个？",
+          "options": ["iu", "ui", "ou", "ao"],
+          "correct": "iu",
+          "explanation": "niú，从 i 滑到 u，读成 iu。",
+          "whySay": "牛，从“衣”滑到“乌”，一口气滑过去，就是它的韵母。"
+        }
+      ]
+    },
+    {
+      "id": "l7",
+      "index": 7,
+      "title": "复韵母（二）",
+      "subtitle": "ie  üe  er  an  en  in  un  ün",
+      "symbol": "ie",
+      "palette": "grape",
+      "tip": "üe 里的 ü 遇到 j、q、x 要去掉两点；er 是个特别的韵母，不跟声母相拼。",
+      "introSay": "跟读复韵母：叶、雪、耳、山、门、心、春、云。",
+      "items": [
+        { "text": "ie", "word": "叶", "say": "叶，树叶的叶。" },
+        { "text": "üe", "word": "雪", "say": "雪，下雪的雪。" },
+        { "text": "er", "word": "耳", "say": "耳，耳朵的耳。" },
+        { "text": "an", "word": "山", "say": "山，高山的山。" },
+        { "text": "en", "word": "门", "say": "门，大门的门。" },
+        { "text": "in", "word": "心", "say": "心，爱心的心。" },
+        { "text": "un", "word": "春", "say": "春，春天的春。" },
+        { "text": "ün", "word": "云", "say": "云，白云的云。" }
+      ],
+      "questions": [
+        {
+          "id": "l7_1",
+          "prompt": "“叶”的韵母是哪一个？",
+          "display": "叶",
+          "displayMode": "char",
+          "say": "“叶”的韵母是哪一个？",
+          "options": ["ie", "üe", "ei", "er"],
+          "correct": "ie",
+          "explanation": "yè 写成 ye，读音是 ie，从 i 滑向 e。",
+          "whySay": "叶，从“衣”滑到“鹅”，一口气滑过去，就是它的韵母。"
+        },
+        {
+          "id": "l7_2",
+          "prompt": "“雪”的韵母是哪一个？",
+          "display": "雪",
+          "displayMode": "char",
+          "say": "“雪”的韵母是哪一个？",
+          "options": ["üe", "ie", "ue", "er"],
+          "correct": "üe",
+          "explanation": "xuě 写成 xue，韵母是 üe；ü 遇到 j、q、x 要去掉两点。",
+          "whySay": "雪，韵母是“约”的音；小鱼遇到鸡、七、西，两点要去掉。"
+        },
+        {
+          "id": "l7_3",
+          "prompt": "“耳”的韵母是哪一个？",
+          "display": "耳",
+          "displayMode": "char",
+          "say": "“耳”的韵母是哪一个？",
+          "options": ["er", "e", "ai", "r"],
+          "correct": "er",
+          "explanation": "ěr，er 很特别，不跟声母相拼，自己就是一个音。",
+          "whySay": "耳，它的韵母很特别，不跟声母相拼，自己就是一个音。"
+        },
+        {
+          "id": "l7_4",
+          "prompt": "“山”的韵母是哪一个？",
+          "display": "山",
+          "displayMode": "char",
+          "say": "“山”的韵母是哪一个？",
+          "options": ["an", "en", "in", "un"],
+          "correct": "an",
+          "explanation": "shān，先发 a，舌尖再抵住上牙床，读 an。",
+          "whySay": "山，先发“啊”，舌尖再抵住上牙床，就是它的韵母。"
+        },
+        {
+          "id": "l7_5",
+          "prompt": "“门”的韵母是哪一个？",
+          "display": "门",
+          "displayMode": "char",
+          "say": "“门”的韵母是哪一个？",
+          "options": ["en", "eng", "in", "un"],
+          "correct": "en",
+          "explanation": "mén，先发 e，舌尖再抵住上牙床，读 en。",
+          "whySay": "门，先发“鹅”，舌尖再抵住上牙床，就是它的韵母。"
+        },
+        {
+          "id": "l7_6",
+          "prompt": "“云”的韵母是哪一个？",
+          "display": "云",
+          "displayMode": "char",
+          "say": "“云”的韵母是哪一个？",
+          "options": ["ün", "un", "en", "ing"],
+          "correct": "ün",
+          "explanation": "yún 写成 yun，其实是 ün，两点藏起来了。",
+          "whySay": "云，韵母是“晕”的音，两点藏起来了。"
+        }
+      ]
+    },
+    {
+      "id": "l8",
+      "index": 8,
+      "title": "后鼻韵母",
+      "subtitle": "ang  eng  ing  ong",
+      "symbol": "ang",
+      "palette": "sky",
+      "tip": "前鼻韵母舌尖抵住上牙床，后鼻韵母舌根抬起、声音往鼻子后面走。",
+      "introSay": "跟读后鼻韵母：羊、风、星、红。",
+      "items": [
+        { "text": "ang", "word": "羊", "say": "羊，小羊的羊。" },
+        { "text": "eng", "word": "风", "say": "风，大风的风。" },
+        { "text": "ing", "word": "星", "say": "星，星星的星。" },
+        { "text": "ong", "word": "红", "say": "红，红色的红。" }
+      ],
+      "questions": [
+        {
+          "id": "l8_1",
+          "prompt": "“风”的韵母是哪一个？",
+          "display": "风",
+          "displayMode": "char",
+          "say": "“风”的韵母是哪一个？",
+          "options": ["eng", "en", "ong", "ing"],
+          "correct": "eng",
+          "explanation": "fēng，从 e 滑到 ng，读 eng，声音往鼻子后面走。",
+          "whySay": "风，先发“鹅”，声音往鼻子后面走，就是它的韵母。"
+        },
+        {
+          "id": "l8_2",
+          "prompt": "“星”的韵母是哪一个？",
+          "display": "星",
+          "displayMode": "char",
+          "say": "“星”的韵母是哪一个？",
+          "options": ["ing", "in", "eng", "ong"],
+          "correct": "ing",
+          "explanation": "xīng，从 i 滑到 ng，读 ing。",
+          "whySay": "星，先发“衣”，声音往鼻子后面走，就是它的韵母。"
+        },
+        {
+          "id": "l8_3",
+          "prompt": "“红”的韵母是哪一个？",
+          "display": "红",
+          "displayMode": "char",
+          "say": "“红”的韵母是哪一个？",
+          "options": ["ong", "eng", "ang", "en"],
+          "correct": "ong",
+          "explanation": "hóng，从 o 滑到 ng，读 ong。",
+          "whySay": "红，先发“喔”，声音往鼻子后面走，就是它的韵母。"
+        },
+        {
+          "id": "l8_4",
+          "prompt": "“羊”的韵母是哪一个？",
+          "display": "羊",
+          "displayMode": "char",
+          "say": "“羊”的韵母是哪一个？",
+          "options": ["ang", "an", "ong", "en"],
+          "correct": "ang",
+          "explanation": "yáng，从 a 滑到 ng，读 ang。",
+          "whySay": "羊，先发“啊”，声音往鼻子后面走，就是它的韵母。"
+        },
+        {
+          "id": "l8_5",
+          "prompt": "下面哪个是后鼻音？",
+          "display": "",
+          "displayMode": "none",
+          "say": "哪个是后鼻音？声音要往鼻子后面走。",
+          "options": ["an", "en", "in", "ang"],
+          "correct": "ang",
+          "explanation": "带 ng 的是后鼻音；an、en、in 都是前鼻音。",
+          "whySay": "“昂”是后鼻音，声音往鼻子后面走；“安”“恩”“因”都是前鼻音。"
+        },
+        {
+          "id": "l8_6",
+          "prompt": "“灯”的韵母是哪一个？",
+          "display": "灯",
+          "displayMode": "char",
+          "say": "“灯”的韵母是哪一个？",
+          "options": ["eng", "en", "ing", "ang"],
+          "correct": "eng",
+          "explanation": "dēng，从 e 滑到 ng，读 eng。",
+          "whySay": "灯，先发“鹅”，声音往鼻子后面走，就是它的韵母。"
+        }
+      ]
+    },
+    {
+      "id": "l9",
+      "index": 9,
+      "title": "整体认读音节",
+      "subtitle": "zhi  chi  shi  ri  …  ying",
+      "symbol": "zhi",
+      "palette": "gold",
+      "tip": "整体认读音节不用拼，看到就能一口读出来，一共有十六个。",
+      "introSay": "跟读整体认读音节：纸、吃、十、日、字、词、四、衣、乌、鱼、叶、月、圆、音、云、鹰。",
+      "items": [
+        { "text": "zhi", "word": "纸", "say": "纸，白纸的纸。" },
+        { "text": "chi", "word": "吃", "say": "吃，吃饭的吃。" },
+        { "text": "shi", "word": "十", "say": "十，十个的十。" },
+        { "text": "ri", "word": "日", "say": "日，日出的日。" },
+        { "text": "zi", "word": "字", "say": "字，写字的字。" },
+        { "text": "ci", "word": "词", "say": "词，词语的词。" },
+        { "text": "si", "word": "四", "say": "四，四个的四。" },
+        { "text": "yi", "word": "衣", "say": "衣，衣服的衣。" },
+        { "text": "wu", "word": "乌", "say": "乌，乌黑的乌。" },
+        { "text": "yu", "word": "鱼", "say": "鱼，小鱼的鱼。" },
+        { "text": "ye", "word": "叶", "say": "叶，树叶的叶。" },
+        { "text": "yue", "word": "月", "say": "月，月亮的月。" },
+        { "text": "yuan", "word": "圆", "say": "圆，圆形的圆。" },
+        { "text": "yin", "word": "音", "say": "音，声音的音。" },
+        { "text": "yun", "word": "云", "say": "云，白云的云。" },
+        { "text": "ying", "word": "鹰", "say": "鹰，老鹰的鹰。" }
+      ],
+      "questions": [
+        {
+          "id": "l9_1",
+          "prompt": "“日”的拼音是哪一个？",
+          "display": "日",
+          "displayMode": "char",
+          "say": "“日”的拼音是哪一个？",
+          "options": ["ri", "r", "yi", "zi"],
+          "correct": "ri",
+          "explanation": "rì，整体认读音节 ri，直接读出来，不用拼。",
+          "whySay": "日，整体认读音节，一口读出来，不用拼。"
+        },
+        {
+          "id": "l9_2",
+          "prompt": "“月”的拼音是哪一个？",
+          "display": "月",
+          "displayMode": "char",
+          "say": "“月”的拼音是哪一个？",
+          "options": ["yue", "ye", "üe", "yu"],
+          "correct": "yue",
+          "explanation": "yuè，整体认读音节 yue，直接读出来，不用拼。",
+          "whySay": "月，整体认读音节，一口读成月，不用拼。"
+        },
+        {
+          "id": "l9_3",
+          "prompt": "“圆”的拼音是哪一个？",
+          "display": "圆",
+          "displayMode": "char",
+          "say": "“圆”的拼音是哪一个？",
+          "options": ["yuan", "yan", "yun", "ye"],
+          "correct": "yuan",
+          "explanation": "yuán，整体认读音节 yuan，直接读出来，不用拼。",
+          "whySay": "圆，整体认读音节，一口读成圆，不用拼。"
+        },
+        {
+          "id": "l9_4",
+          "prompt": "“鹰”的拼音是哪一个？",
+          "display": "鹰",
+          "displayMode": "char",
+          "say": "“鹰”的拼音是哪一个？",
+          "options": ["ying", "yin", "yeng", "ing"],
+          "correct": "ying",
+          "explanation": "yīng，后鼻音 ing 前面加上 y，整体认读音节 ying。",
+          "whySay": "鹰，后鼻音“英”前面加上一个“衣”，整体认读，一口读出来。"
+        },
+        {
+          "id": "l9_5",
+          "prompt": "下面哪个是整体认读音节？",
+          "display": "",
+          "displayMode": "none",
+          "say": "哪个不用拼，可以一口读出来？",
+          "options": ["zh", "zhi", "ch", "sh"],
+          "correct": "zhi",
+          "explanation": "zhi 不用拼，张嘴就能读出来；zh 只是声母。",
+          "whySay": "“知”不用拼，张嘴就能读出来，是整体认读音节。"
+        },
+        {
+          "id": "l9_6",
+          "prompt": "“音”的拼音是哪一个？",
+          "display": "音",
+          "displayMode": "char",
+          "say": "“音”的拼音是哪一个？",
+          "options": ["yin", "ying", "in", "yi"],
+          "correct": "yin",
+          "explanation": "yīn，前鼻音 in 前面加上 y，整体认读音节 yin。",
+          "whySay": "音，前鼻音“因”前面加上一个“衣”，整体认读，一口读出来。"
+        }
+      ]
+    },
+    {
+      "id": "l10",
+      "index": 10,
+      "title": "拼一拼",
+      "subtitle": "声母 + 韵母 = 一个音节",
+      "symbol": "拼",
+      "palette": "ember",
+      "tip": "拼读口诀：前音轻短后音重，两音相连猛一碰。比如：b — ā → bā。",
+      "introSay": "拼读口诀：前音轻短后音重，两音相连猛一碰。比如，波和啊，拼成八。",
+      "items": [],
+      "questions": [
+        {
+          "id": "l10_1",
+          "prompt": "拼一拼，读什么？",
+          "display": "b — ā → ？",
+          "displayMode": "equation",
+          "say": "波和啊拼在一起，读什么？",
+          "options": ["bā", "pā", "bá", "bǎ"],
+          "correct": "bā",
+          "explanation": "b 和 ā 拼在一起，读 bā，第一声平平的。",
+          "whySay": "波和啊拼在一起，读八，第一声，声音平平的。"
+        },
+        {
+          "id": "l10_2",
+          "prompt": "拼一拼，读什么？",
+          "display": "m — ā → ？",
+          "displayMode": "equation",
+          "say": "摸和啊拼在一起，读什么？",
+          "options": ["mā", "má", "mǎ", "mà"],
+          "correct": "mā",
+          "explanation": "m 和 ā 拼在一起，读 mā，第一声。",
+          "whySay": "摸和啊拼在一起，读妈，第一声，平平的。"
+        },
+        {
+          "id": "l10_3",
+          "prompt": "拼一拼，读什么？",
+          "display": "x — ǐ → ？",
+          "displayMode": "equation",
+          "say": "西和以拼在一起，读什么？",
+          "options": ["xǐ", "xī", "xí", "xì"],
+          "correct": "xǐ",
+          "explanation": "x 和 ǐ 拼在一起，读 xǐ，第三声先降再升。",
+          "whySay": "西和以拼在一起，读洗，第三声，先降再升。"
+        },
+        {
+          "id": "l10_4",
+          "prompt": "拼一拼，读什么？",
+          "display": "j — ü → ？",
+          "displayMode": "equation",
+          "say": "鸡和小鱼拼在一起，读什么？",
+          "options": ["jū", "qū", "jù", "zū"],
+          "correct": "jū",
+          "explanation": "j 和 ü 相拼，ü 去掉两点，读 jū。",
+          "whySay": "鸡和小鱼相拼，小鱼去掉两点，读居。"
+        },
+        {
+          "id": "l10_5",
+          "prompt": "拼一拼，读什么？",
+          "display": "zh — ōng → ？",
+          "displayMode": "equation",
+          "say": "声母知，和红的韵母拼在一起，读什么？",
+          "options": ["zhōng", "zōng", "zhǒng", "chōng"],
+          "correct": "zhōng",
+          "explanation": "翘舌音 zh 和 ōng 相拼，读 zhōng。",
+          "whySay": "声母知，和红的韵母拼在一起，读钟，翘舌音，声音往鼻子后面走。"
+        },
+        {
+          "id": "l10_6",
+          "prompt": "拼一拼，读什么？",
+          "display": "g — u — ā → ？",
+          "displayMode": "equation",
+          "say": "哥、屋、啊，三个音连起来读什么？",
+          "options": ["guā", "gā", "kuā", "guǎ"],
+          "correct": "guā",
+          "explanation": "声母 g、介母 u、韵母 ā，快速连读成 guā。",
+          "whySay": "声母哥，介母屋，韵母啊，快速连起来读瓜。"
+        }
+      ]
+    }
+  ]
+}

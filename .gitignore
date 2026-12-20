@@ -1,0 +1,14 @@
+# macOS / Xcode
+.DS_Store
+build/
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+
+# Python
+__pycache__/
+*.pyc
+
+# 打包产物
+Payload/
+*.ipa
