@@ -12,3 +12,6 @@ __pycache__/
 # 打包产物
 Payload/
 *.ipa
+
+# 本地下载的构建产物目录
+dist/
