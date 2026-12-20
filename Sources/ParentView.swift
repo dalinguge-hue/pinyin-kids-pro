@@ -104,7 +104,7 @@ struct ParentView: View {
                 .foregroundColor(model.practicedToday ? Theme.success : Theme.primary)
             Text(model.practicedToday
                  ? "今天已经练过啦。每天一关，5 分钟就够了。"
-                 : "今天还没练。做一关只要 5 分钟，一次 6 道题。")
+                 : "今天还没练。做一关只要 5 分钟，语文、数学各选一关就更好啦。")
                 .font(.rounded(14, .semibold))
                 .foregroundColor(Theme.ink)
                 .lineSpacing(2)

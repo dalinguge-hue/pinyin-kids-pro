@@ -17,6 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (  # noqa: E402
     ROOT, VOICE_DIR, SFX_DIR, load_content, validate_content, narration_clips,
+    item_audio_key,
 )
 
 ERRORS = []
@@ -66,8 +67,8 @@ def check_content():
     for level in content["levels"]:
         lid = level["id"]
         check(('id: "%s"' % lid) in data_swift, "CurriculumData.swift 缺少关卡 %s" % lid)
-        for item in level["items"]:
-            key = "s_%s_%s" % (lid, "".join("v" if ch in "üÜ" else ch for ch in item["text"]).lower())
+        for pos, item in enumerate(level["items"], 1):
+            key = item_audio_key(lid, item["text"], pos)
             check(('"%s"' % key) in data_swift, "CurriculumData.swift 缺少跟读音频 key %s" % key)
         check(('intro_%s' % lid) in data_swift, "CurriculumData.swift 缺少 intro_%s" % lid)
         for q in level["questions"]:
@@ -187,7 +188,7 @@ def check_plist():
     except Exception as exc:
         err("Info.plist 无法解析: %s" % exc)
         return
-    check(pl.get("CFBundleDisplayName") == "拼音闯关", "Info.plist 显示名不是 拼音闯关")
+    check(pl.get("CFBundleDisplayName") == "一年级闯关", "Info.plist 显示名不是 一年级闯关")
     check(pl.get("UIUserInterfaceStyle") == "Light", "Info.plist 应强制浅色界面")
     launch = pl.get("UILaunchScreen", {})
     check(isinstance(launch, dict) and launch.get("UIColorName") == "LaunchBackground",

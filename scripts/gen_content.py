@@ -37,10 +37,14 @@ def question_lines(q):
 
 def level_lines(level):
     lid = level["id"]
+    book_case = "upper" if level["book"] == "1a" else "lower"
     lines = [
         "Level(",
         "    id: %s," % s(lid),
         "    index: %d," % level["index"],
+        "    subject: .%s," % level["subject"],
+        "    book: .%s," % book_case,
+        "    unit: %s," % s(level["unit"]),
         "    title: %s," % s(level["title"]),
         "    subtitle: %s," % s(level["subtitle"]),
         "    symbol: %s," % s(level["symbol"]),
@@ -49,10 +53,10 @@ def level_lines(level):
     items = level["items"]
     if items:
         lines.append("    items: [")
-        for item in items:
+        for pos, item in enumerate(items, 1):
             lines.append(
                 "        SyllableItem(text: %s, word: %s, audio: %s),"
-                % (s(item["text"]), s(item["word"]), s(item_audio_key(lid, item["text"])))
+                % (s(item["text"]), s(item["word"]), s(item_audio_key(lid, item["text"], pos)))
             )
         lines.append("    ],")
     else:
@@ -81,7 +85,7 @@ def main():
 
     out = [
         "// 本文件由 scripts/gen_content.py 根据 scripts/content.json 自动生成，请勿手改。",
-        "// 修改课程内容请编辑 scripts/content.json，然后运行 python scripts/gen_content.py。",
+        "// 修改课程内容请编辑 scripts/curriculum/ 下的内容文件，运行 python scripts/curriculum/build.py 后，再运行 python scripts/gen_content.py。",
         "import Foundation",
         "",
         "enum Curriculum {",

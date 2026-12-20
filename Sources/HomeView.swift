@@ -21,19 +21,21 @@ struct HomeView: View {
     }
 
     private var progress: CGFloat {
-        guard model.maxStars > 0 else { return 0 }
-        return CGFloat(model.totalStars) / CGFloat(model.maxStars)
+        guard model.activeMaxStars > 0 else { return 0 }
+        return CGFloat(model.activeTotalStars) / CGFloat(model.activeMaxStars)
     }
 
     var body: some View {
         ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 20) {
                 header
+
+                switcherBar
 
                 HeroCard(
                     level: model.recommended,
                     stars: model.stars(for: model.recommended.id),
-                    allMastered: model.allMastered,
+                    allMastered: model.activeAllMastered,
                     isRegular: isRegular,
                     onPreview: { onPreview(model.recommended.id) },
                     onStart: { onStart(model.recommended.id) }
@@ -42,13 +44,13 @@ struct HomeView: View {
                 sectionHeader
 
                 LazyVGrid(columns: columns, spacing: 16) {
-                    ForEach(model.levels) { level in
+                    ForEach(model.activeLevels) { level in
                         Button(action: { onPreview(level.id) }) {
                             LevelCard(
                                 level: level,
                                 stars: model.stars(for: level.id),
                                 isRecommended: level.id == model.recommended.id,
-                                showsRecommended: !model.allMastered
+                                showsRecommended: !model.activeAllMastered
                             )
                         }
                         .buttonStyle(PressableStyle(scale: 0.975))
@@ -75,10 +77,10 @@ struct HomeView: View {
     private var header: some View {
         HStack(alignment: .center, spacing: 10) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("拼音闯关")
+                Text("\(model.subject.title)闯关")
                     .font(.rounded(isRegular ? 40 : 34, .heavy))
                     .foregroundColor(Theme.ink)
-                Text("一年级上册 · 每天一关，只要 5 分钟")
+                Text("\(model.book.title) · 每天一关，只要 5 分钟")
                     .font(.rounded(isRegular ? 16 : 14, .medium))
                     .foregroundColor(Theme.inkSoft)
                     .lineLimit(1)
@@ -113,6 +115,87 @@ struct HomeView: View {
         }
     }
 
+    // MARK: 学科 / 册次切换
+
+    private var switcherBar: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 10) {
+                ForEach(Subject.allCases, id: \.self) { item in
+                    let active = model.subject == item
+                    Button(action: {
+                        guard model.subject != item else { return }
+                        Haptics.impact(.light)
+                        withAnimation(.spring(response: 0.32, dampingFraction: 0.82)) {
+                            model.subject = item
+                        }
+                    }) {
+                        HStack(spacing: 7) {
+                            Image(systemName: item.iconName)
+                                .font(.system(size: 15, weight: .bold))
+                            Text(item.title)
+                                .font(.rounded(isRegular ? 17 : 16, .bold))
+                        }
+                        .foregroundColor(active ? .white : Theme.inkSoft)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: isRegular ? 50 : 46)
+                        .background(
+                            ZStack {
+                                if active {
+                                    Capsule().fill(
+                                        LinearGradient(
+                                            colors: [Color(hex: 0xFFB23F), Theme.primary],
+                                            startPoint: .leading,
+                                            endPoint: .trailing
+                                        )
+                                    )
+                                } else {
+                                    Capsule().fill(Color.white.opacity(0.72))
+                                }
+                            }
+                        )
+                        .shadow(color: active ? Theme.primary.opacity(0.28) : Color.clear, radius: 10, x: 0, y: 5)
+                    }
+                    .buttonStyle(PressableStyle(scale: 0.97))
+                }
+            }
+
+            HStack(spacing: 8) {
+                ForEach(GradeBook.allCases, id: \.self) { item in
+                    let active = model.book == item
+                    Button(action: {
+                        guard model.book != item else { return }
+                        Haptics.impact(.light)
+                        withAnimation(.easeInOut(duration: 0.2)) {
+                            model.book = item
+                        }
+                    }) {
+                        Text(item.shortTitle)
+                            .font(.rounded(13.5, .bold))
+                            .foregroundColor(active ? Theme.primaryDeep : Theme.inkSoft)
+                            .padding(.horizontal, 16)
+                            .frame(height: 36)
+                            .background(
+                                Capsule()
+                                    .fill(active ? Color.white : Color.white.opacity(0.5))
+                            )
+                            .overlay(
+                                Capsule().stroke(active ? Theme.primary.opacity(0.55) : Color.clear, lineWidth: 1.5)
+                            )
+                    }
+                    .buttonStyle(PressableStyle(scale: 0.95))
+                }
+
+                Spacer(minLength: 6)
+
+                Text("共 \(model.activeLevels.count) 关 · \(model.activeLevels.reduce(0) { $0 + $1.questions.count }) 题")
+                    .font(.rounded(13, .semibold))
+                    .foregroundColor(Theme.inkSoft)
+            }
+        }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Color.white.opacity(0.55)))
+    }
+
     // MARK: 全部关卡标题
 
     private var sectionHeader: some View {
@@ -122,7 +205,7 @@ struct HomeView: View {
                     .font(.rounded(23, .bold))
                     .foregroundColor(Theme.ink)
                 Spacer()
-                Text("已得 \(model.totalStars) / \(model.maxStars) 颗星")
+                Text("已得 \(model.activeTotalStars) / \(model.activeMaxStars) 颗星")
                     .font(.rounded(14, .semibold))
                     .foregroundColor(Theme.inkSoft)
             }
@@ -338,12 +421,17 @@ struct LevelCard: View {
                     StarsRow(count: stars, size: 15)
                 }
 
-                VStack(alignment: .leading, spacing: 5) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(level.unit)
+                        .font(.rounded(11.5, .bold))
+                        .foregroundColor(palette.deep.opacity(0.85))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
                     Text(level.title)
-                        .font(.rounded(20, .bold))
+                        .font(.rounded(19, .bold))
                         .foregroundColor(Theme.ink)
                         .lineLimit(1)
-                        .minimumScaleFactor(0.72)
+                        .minimumScaleFactor(0.66)
                     Text(level.subtitle)
                         .font(.rounded(12.5, .semibold))
                         .foregroundColor(Theme.inkSoft)

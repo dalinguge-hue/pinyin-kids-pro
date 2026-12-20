@@ -20,6 +20,15 @@ struct PreviewView: View {
         return Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: count)
     }
 
+    /// 数学知识卡文字较长，每行少放一列
+    private func itemGrid(level: Level) -> [GridItem] {
+        if level.subject == .math {
+            let count = isRegular ? 3 : 2
+            return Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: count)
+        }
+        return itemColumns
+    }
+
     var body: some View {
         Group {
             if let level = model.levels.first(where: { $0.id == levelID }) {
@@ -46,10 +55,10 @@ struct PreviewView: View {
 
                     if !level.items.isEmpty {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("点一点，听发音")
+                            Text(level.subject == .chinese ? "点一点，听发音" : "点一点，听讲解")
                                 .font(.rounded(17, .bold))
                                 .foregroundColor(Theme.ink)
-                            LazyVGrid(columns: itemColumns, spacing: 12) {
+                            LazyVGrid(columns: itemGrid(level: level), spacing: 12) {
                                 ForEach(level.items) { item in
                                     SyllableTile(
                                         item: item,
@@ -60,7 +69,7 @@ struct PreviewView: View {
                                 }
                             }
                         }
-                        replayButton(title: "从头跟读一遍", palette: palette) {
+                        replayButton(title: level.subject == .chinese ? "从头跟读一遍" : "从头听一遍", palette: palette) {
                             playIntro(level: level)
                         }
                     } else {

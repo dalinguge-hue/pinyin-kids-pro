@@ -26,6 +26,14 @@ final class AppModel: ObservableObject {
     @Published var soundOn: Bool {
         didSet { defaults.set(soundOn, forKey: Keys.sound) }
     }
+    /// 当前选中的学科（语文 / 数学）
+    @Published var subject: Subject {
+        didSet { defaults.set(subject.rawValue, forKey: Keys.subject) }
+    }
+    /// 当前选中的册次（上册 / 下册）
+    @Published var book: GradeBook {
+        didSet { defaults.set(book.rawValue, forKey: Keys.book) }
+    }
 
     let levels: [Level]
     private let defaults = UserDefaults.standard
@@ -34,6 +42,8 @@ final class AppModel: ObservableObject {
         static let progress = "pk_progress_v2"
         static let narration = "pk_narration_on"
         static let sound = "pk_sound_on"
+        static let subject = "pk_subject_v3"
+        static let book = "pk_book_v3"
     }
 
     private static let dayFormatter: DateFormatter = {
@@ -55,9 +65,32 @@ final class AppModel: ObservableObject {
         }
         narrationOn = (UserDefaults.standard.object(forKey: Keys.narration) as? Bool) ?? true
         soundOn = (UserDefaults.standard.object(forKey: Keys.sound) as? Bool) ?? true
+        subject = Subject(rawValue: UserDefaults.standard.string(forKey: Keys.subject) ?? "") ?? .chinese
+        book = GradeBook(rawValue: UserDefaults.standard.string(forKey: Keys.book) ?? "") ?? .upper
     }
 
     // MARK: - 查询
+
+    /// 当前「学科 + 册次」下的关卡
+    var activeLevels: [Level] {
+        levels.filter { $0.subject == subject && $0.book == book }
+    }
+
+    var activeTotalStars: Int {
+        activeLevels.reduce(0) { $0 + stars(for: $1.id) }
+    }
+
+    var activeMaxStars: Int {
+        activeLevels.count * 3
+    }
+
+    var activeMastered: Int {
+        activeLevels.filter { stars(for: $0.id) >= 3 }.count
+    }
+
+    var activeAllMastered: Bool {
+        !activeLevels.isEmpty && activeLevels.allSatisfy { stars(for: $0.id) >= 3 }
+    }
 
     func stars(for levelID: String) -> Int {
         saved.stars[levelID] ?? 0
@@ -80,7 +113,8 @@ final class AppModel: ObservableObject {
     }
 
     var recommended: Level {
-        levels.first(where: { stars(for: $0.id) < 3 }) ?? levels[0]
+        let pool = activeLevels.isEmpty ? levels : activeLevels
+        return pool.first(where: { stars(for: $0.id) < 3 }) ?? pool[0]
     }
 
     var todayKey: String {
@@ -115,7 +149,7 @@ final class AppModel: ObservableObject {
                 result.append(
                     WrongEntry(
                         id: question.id,
-                        levelTitle: level.title,
+                        levelTitle: "\(level.subject.title)\(level.book.shortTitle) · \(level.title)",
                         prompt: question.prompt,
                         display: question.display,
                         displayMode: question.displayMode,

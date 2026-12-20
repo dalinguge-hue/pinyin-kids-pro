@@ -1,5 +1,45 @@
 import Foundation
 
+// MARK: - 学科与册次
+
+enum Subject: String, Codable, CaseIterable {
+    case chinese
+    case math
+
+    var title: String {
+        switch self {
+        case .chinese: return "语文"
+        case .math: return "数学"
+        }
+    }
+
+    var iconName: String {
+        switch self {
+        case .chinese: return "text.book.closed.fill"
+        case .math: return "plus.forwardslash.minus"
+        }
+    }
+}
+
+enum GradeBook: String, Codable, CaseIterable {
+    case upper = "1a"
+    case lower = "1b"
+
+    var title: String {
+        switch self {
+        case .upper: return "一年级上册"
+        case .lower: return "一年级下册"
+        }
+    }
+
+    var shortTitle: String {
+        switch self {
+        case .upper: return "上册"
+        case .lower: return "下册"
+        }
+    }
+}
+
 // MARK: - 显示方式
 
 enum DisplayMode: String, Codable {
@@ -63,6 +103,9 @@ struct Question: Codable, Identifiable, Hashable {
 struct Level: Codable, Identifiable, Hashable {
     let id: String
     let index: Int
+    let subject: Subject
+    let book: GradeBook
+    let unit: String
     let title: String
     let subtitle: String
     let symbol: String
@@ -74,6 +117,9 @@ struct Level: Codable, Identifiable, Hashable {
 
     init(id: String,
          index: Int,
+         subject: Subject,
+         book: GradeBook,
+         unit: String,
          title: String,
          subtitle: String,
          symbol: String,
@@ -84,6 +130,9 @@ struct Level: Codable, Identifiable, Hashable {
          questions: [Question]) {
         self.id = id
         self.index = index
+        self.subject = subject
+        self.book = book
+        self.unit = unit
         self.title = title
         self.subtitle = subtitle
         self.symbol = symbol
